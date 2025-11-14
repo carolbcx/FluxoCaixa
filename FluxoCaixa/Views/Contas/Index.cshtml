@@ -1,0 +1,128 @@
+﻿@model IEnumerable<FluxoCaixa.Models.Conta>
+
+@{
+	ViewData["Title"] = "índice";
+}
+
+<h1>Índice</h1>
+
+<p>
+	<a asp-action="Create">Criar um novo.</a>
+</p>
+<form asp-controller="Conta" asp-action="Buscar" method="get" class="mb-3">
+	<div class="input-group">
+		<input type="text" name="termo" class="form-control" placeholder="Buscar por Fluxo de Conta..." value=@ViewData["termoBusca"] />
+		<button class="btn btn-outline-secondary" type="submit">Buscar</button>
+	</div>
+</form>
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.Nome)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Valor)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.DataVencimento)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Pago)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.TipoConta)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.Nome)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Valor)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.DataVencimento)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Pago)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.TipoConta.Nome)
+				</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@item.ContaId">Editar</a> |
+					<a asp-action="Details" asp-route-id="@item.ContaId">Detalhes</a> |
+					<a asp-action="Delete" asp-route-id="@item.ContaId">Deletar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+<style>
+
+	body {
+		font-family: ´Poppins´, sans-serif;
+		background-color: #f4f6f9;
+		margin: 0;
+		padding: 0;
+	}
+
+	header {
+		background-color: #B7B1F2;
+		color: white;
+		text-align: center;
+		padding: 20px 0;
+		font-size: 24px;
+		font-weight: bold;
+		letter-spacing: 1px;
+	}
+
+	main {
+		display: grid;
+		grid-template-columns: repeat;
+		gap: 20px;
+		padding: 30px;
+	}
+
+	.card {
+		background-color: white;
+		border-radius: 10px;
+		box-shadow: 0 4px 10px rgba (0,0,0,0.1) padding: 20px;
+		text-align: center;
+		transition: transform 0.2s, box-shado;
+	}
+
+		.card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 6px 15px rgba (0,0,0,0.1)
+		}
+
+		.card h2 {
+			color: #B7B1F2;
+			font-size: 22px;
+			margin-bottom: 10px;
+		}
+
+		.card p {
+			color: #555;
+			font-sixe: 16px;
+		}
+
+	<div style = "height: 200px;" > </div >
+	<div class = "espaco-rodape" > </div >
+
+	footer {
+		text-align: center;
+		padding: 15px;
+		color: #777;
+		background-color: #fff;
+		border-top: 1px solid #ddd;
+	}
+
+</style>

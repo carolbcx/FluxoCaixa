@@ -1,0 +1,148 @@
+﻿@{
+	ViewData["Title"] = "Dashboard - Fluxo de Caixa";
+}
+
+<!-- Cabeçalho -->
+<div class="text-center mt-5">
+	<h1 class="fw-bold text-primary">
+		💵 Fluxos de Caixa
+	</h1>
+	<p class="text-muted">Visualize rapidamente suas finanças</p>
+</div>
+
+<!-- Cartões -->
+<div class="container mt-4">
+	<div class="row justify-content-center">
+		<!-- Entradas -->
+		<div class="col-md-3 m-2">
+			<div class="card shadow-sm p-3 text-center">
+				<h5>Entradas</h5>
+				<h3 class="text-success fw-bold">R$ 10.000</h3>
+			</div>
+		</div>
+
+		<!-- Saídas -->
+		<div class="col-md-3 m-2">
+			<div class="card shadow-sm p-3 text-center">
+				<h5>Saídas</h5>
+				<h3 class="text-danger fw-bold">R$ 5.500</h3>
+			</div>
+		</div>
+
+		<!-- Saldo Atual -->
+		<div class="col-md-3 m-2">
+			<div class="card shadow-sm p-3 text-center">
+				<h5>Saldo Atual</h5>
+				<h3 class="text-primary fw-bold">R$ 4.500</h3>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Gráfico de Pizza -->
+<div class="container mt-5" style="max-width: 500px;">
+	<div class="card shadow-sm p-4">
+		<h5 class="text-center mb-3">Proporção de Entradas e Saídas</h5>
+		<canvas id="graficoPizza" style="max-height: 300px;"></canvas>
+	</div>
+</div>
+
+@section Scripts {
+	<!-- Biblioteca Chart.js -->
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+	<script>
+		const ctx = document.getElementById('graficoPizza');
+
+		new Chart(ctx, {
+			type: 'pie', // tipo pizza
+			data: {
+				labels: ['Entradas', 'Saídas'],
+				datasets: [{
+					data: [10.000, 5.500],
+					backgroundColor: [
+						'rgba(178, 141, 255, 0.9)',  // Roxo Claro
+						'rgba(111, 66, 193, 0.9)'   // Roxo Escuro
+					],
+					borderColor: '#fff',
+					borderWidth: 2
+				}]
+			},
+			options: {
+				responsive: true,
+				plugins: {
+					legend: {
+						position: 'bottom'
+					}
+				}
+			}
+		});
+
+	</script>
+}
+
+<style>
+
+	body {
+		font-family: ´Poppins´, sans-serif;
+		background-color: #f4f6f9;
+		margin: 0;
+		padding: 0;
+	}
+
+	header {
+		background-color: #B7B1F2;
+		color: white;
+		text-align: center;
+		padding: 20px 0;
+		font-size: 24px;
+		font-weight: bold;
+		letter-spacing: 1px;
+	}
+
+	main {
+		display: grid;
+		grid-template-columns: repeat;
+		gap: 20px;
+		padding: 30px;
+	}
+
+	.card {
+		background-color: white;
+		border-radius: 10px;
+		box-shadow: 0 4px 10px rgba (0,0,0,0.1) padding: 20px;
+		text-align: center;
+		transition: transform 0.2s, box-shado;
+	}
+
+		.card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 6px 15px rgba (0,0,0,0.1)
+		}
+
+		.card h2 {
+			color: #B7B1F2;
+			font-size: 22px;
+			margin-bottom: 10px;
+		}
+
+		.card p {
+			color: #555;
+			font-sixe: 16px;
+		}
+
+	<div style = "height: 200px;" > </div >
+	<div class = "espaco-rodape" > </div >
+
+
+
+
+	footer {
+		text-align: center;
+		padding: 15px;
+		color: #777;
+		background-color: #fff;
+		border-top: 1px solid #ddd;
+	}
+
+</style>

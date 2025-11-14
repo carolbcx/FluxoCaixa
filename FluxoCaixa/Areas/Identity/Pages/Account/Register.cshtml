@@ -1,0 +1,126 @@
+﻿@page
+@model RegisterModel
+@{
+	ViewData["Title"] = "Cadastre-se";
+}
+
+<h1 class="text-center text-primary">@ViewData["Title"]</h1>
+
+<div class="row">
+	<div class="col-md-4 offset-4">
+
+		<form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+			<h2>Criar uma nova conta.</h2>
+			<hr />
+			<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+			<div class="form-floating mb-3">
+				<input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+				<label asp-for="Input.Email">Email</label>
+				<span asp-validation-for="Input.Email" class="text-danger"></span>
+			</div>
+			<div class="form-floating mb-3">
+				<input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+				<label asp-for="Input.Password">Senha</label>
+				<span asp-validation-for="Input.Password" class="text-danger"></span>
+			</div>
+			<div class="form-floating mb-3">
+				<input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+				<label asp-for="Input.ConfirmPassword">Confirme sua senha</label>
+				<span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+			</div>
+			<button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Cadastre-se</button>
+		</form>
+	</div>
+	<div class="col-md-6 col-md-offset-2">
+		<section>
+
+
+			@{
+				if ((Model.ExternalLogins?.Count ?? 0) == 0)
+				{
+
+					<form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+						<div>
+							<p>
+								@foreach (var provider in Model.ExternalLogins!)
+								{
+									<button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+								}
+							</p>
+						</div>
+					</form>
+				}
+			}
+		</section>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+
+	body {
+		font-family: ´Poppins´, sans-serif;
+		background-color: #f4f6f9;
+		margin: 0;
+		padding: 0;
+	}
+
+	header {
+		background-color: #B7B1F2;
+		color: white;
+		text-align: center;
+		padding: 20px 0;
+		font-size: 24px;
+		font-weight: bold;
+		letter-spacing: 1px;
+	}
+
+	main {
+		display: grid;
+		grid-template-columns: repeat;
+		gap: 20px;
+		padding: 30px;
+	}
+
+	.card {
+		background-color: white;
+		border-radius: 10px;
+		box-shadow: 0 4px 10px rgba (0,0,0,0.1) padding: 20px;
+		text-align: center;
+		transition: transform 0.2s, box-shado;
+	}
+
+		.card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 6px 15px rgba (0,0,0,0.1)
+		}
+
+		.card h2 {
+			color: #B7B1F2;
+			font-size: 22px;
+			margin-bottom: 10px;
+		}
+
+		.card p {
+			color: #555;
+			font-sixe: 16px;
+		}
+
+	<div style = "height: 200px;" > </div >
+	<div class = "espaco-rodape" > </div >
+
+
+
+
+	footer {
+		text-align: center;
+		padding: 15px;
+		color: #777;
+		background-color: #fff;
+		border-top: 1px solid #ddd;
+	}
+
+</style>
